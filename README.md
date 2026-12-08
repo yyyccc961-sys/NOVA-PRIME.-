@@ -1,15 +1,21 @@
 # NOVA PRIME
 
-واجهة تعريفية أولية لوكالة NOVA PRIME باستخدام React وVite.
+موقع تعريفي ثابت جاهز للنشر على GitHub Pages، بدون React أو أوامر بناء حتى نتجنب أخطاء `index.html` و`npm ci`.
 
-## التشغيل
-1. ثبّت Node.js.
-2. افتح المجلد في VS Code.
-3. نفّذ `npm install`.
-4. نفّذ `npm run dev`.
+## رفع الملفات
+ارفع محتويات هذا المجلد مباشرة إلى جذر المستودع، ويجب أن يكون `index.html` ظاهراً بجانب `admin.html` و`404.html`.
 
-## النشر على GitHub Pages
-المستودع يجب أن يكون اسمه `nova-prime` لأن قيمة `base` في `vite.config.ts` مضبوطة عليه.
-فعّل GitHub Actions من Settings > Pages > Build and deployment واختر GitHub Actions.
+## GitHub Pages
+من Settings → Pages اختر Deploy from a branch ثم `main` و`/ (root)` ثم Save.
 
-ملاحظة: صفحة الإدارة وربط Supabase يحتاجان إعداد قاعدة البيانات ومفاتيح المشروع لاحقاً. لا تضع Service Role Key داخل الواجهة.
+رابط الموقع سيكون:
+`https://USERNAME.github.io/REPOSITORY/`
+
+## ربط Supabase
+1. أنشئ مشروع Supabase.
+2. افتح SQL Editor ونفذ `supabase/schema.sql`.
+3. انسخ Project URL و anon/publishable key إلى `assets/config.js`.
+4. أنشئ مستخدم المدير من Authentication → Users.
+5. لا تضع Service Role Key داخل ملفات الموقع.
+
+ملاحظة: تسجيل دخول لوحة الإدارة يعمل بعد إعداد Supabase. إدارة محتوى كاملة (إضافة وتعديل المشاريع والخدمات من اللوحة) تحتاج مرحلة برمجية تالية. نموذج التواصل يخزن الرسائل بعد تنفيذ SQL وضبط الإعدادات.
